@@ -9,3 +9,4 @@ The following pages are the root pages for various discussions and notes about t
 * [[Architectural Design]]
 * [[Front End Technologies]]
 * [[Play-in-Editor Support]]
+* [[Loading and Reloading the Game]]
