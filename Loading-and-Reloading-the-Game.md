@@ -24,3 +24,5 @@ The two biggest costs here are in latency and memory overhead:
 
 * There's a delay in sending the updated state data from the game to the editor. The actually latency here is likely minimal (so small that a user likely can't perceive it), however we do need to rate limit how often the data is sent. This rate limiting does result in a noticeable stutter in the editor.
 * The editor needs to maintain a copy of all the state data for the game, updating that data as the game process streams updates to the data. This process is costly in terms of memory, and is likely not going to be viable for medium to large sized games.
+
+One potential improvement here would be to *not* maintain a copy of the game's state, but to instead have the editor directly query game state over ICP. This would likely mean that the game would end up keeping some internal state that's relevant to the editor, e.g. if the player selects an entity, the editor would then request that the game stream all the data for that entity and its components, and the game would need to internally track which entity is currently selected in the editor.
