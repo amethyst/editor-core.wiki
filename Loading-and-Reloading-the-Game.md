@@ -10,3 +10,12 @@ We need to be able to run the game within the editor somehow, and there are two 
   * Access must be performant even for large games. If the game has 100,000 entities, we need to be able to efficiently query and display state information for all of them.
 * Hot-reloading of game code. Ideally, a developer should be able to modify some code, recompile, and then test their changes without needing to restart their game.
 
+# Dylib Loading
+
+The biggest advantage here is that it is relatively low overhead: The editor gains direct access to the game's state, and therefore doesn't need to keep track of the game's state separately. This is a big win in terms of memory usage and CPU usage.
+
+The biggest disadvantage has to do with robustness, in that an error in the game code that causes the game to crash can also cause the editor to crash. If the game simply panics, we can likely allow the editor to catch the panic and recover smoothly, but if the game segfaults or e.g. call [`std::process::abort`](https://doc.rust-lang.org/std/process/fn.abort.html), then the game could cause the entire editor to crash. In order for the dylib approach to be viable, we must have a solution that allows the editor process to remain running in the face of any kind of errors in the game code.
+
+# Multi-Process Architecture
+
+This is almost the exact opposite of the dylib approach: It trades greater runtime overhead for guaranteed robustness in the face of any errors in game code.
