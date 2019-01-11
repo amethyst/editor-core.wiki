@@ -19,3 +19,8 @@ The biggest disadvantage has to do with robustness, in that an error in the game
 # Multi-Process Architecture
 
 This is almost the exact opposite of the dylib approach: It trades greater runtime overhead for guaranteed robustness in the face of any errors in game code.
+
+The two biggest costs here are in latency and memory overhead:
+
+* There's a delay in sending the updated state data from the game to the editor. The actually latency here is likely minimal (so small that a user likely can't perceive it), however we do need to rate limit how often the data is sent. This rate limiting does result in a noticeable stutter in the editor.
+* The editor needs to maintain a copy of all the state data for the game, updating that data as the game process streams updates to the data. This process is costly in terms of memory, and is likely not going to be viable for medium to large sized games.
